@@ -1,0 +1,20 @@
+# Python cache files
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+
+# Uploaded files and datasets
+backend/cnn_uploads/
+uploads/
+
+# Environment variables
+.env
+
+# Node modules
+node_modules/
+
+# Editor files
+.vscode/

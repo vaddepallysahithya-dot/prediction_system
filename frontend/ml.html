@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Machine Learning Prediction</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+
+</head>
+
+<body>
+
+<header> <h2>🤖 AI Prediction System</h2> <nav> <a href="index.html">Home</a> </nav> </header>
+
+<main class="container">
+
+<div class="page-heading">
+    <h1>Machine Learning Prediction</h1>
+    <p>Upload your dataset, train a machine learning model and predict new values.</p>
+</div>
+
+<!-- DATASET UPLOAD -->
+
+<section class="card">
+
+    <h2>📁 Step 1: Upload Dataset</h2>
+
+    <input type="file" id="dataset" accept=".csv">
+
+    <button type="button" id="uploadBtn" onclick="uploadDataset()">
+        Upload Dataset
+    </button>
+
+    <div id="uploadStatus" class="status"></div>
+
+</section>
+
+
+<!-- DATASET PREVIEW -->
+
+<section class="card">
+
+    <h2>📊 Step 2: Dataset Preview</h2>
+
+    <div id="datasetInfo"></div>
+
+    <div id="datasetPreview" class="table-container">
+        <p>No dataset uploaded yet.</p>
+    </div>
+
+</section>
+
+
+<!-- COLUMN SELECTION -->
+
+<section class="card">
+
+    <h2>🎯 Step 3: Select Prediction Columns</h2>
+
+    <div class="form-group">
+
+        <label for="targetColumn">
+            Target Column (Dependent Variable)
+        </label>
+
+        <select id="targetColumn">
+            <option value="">Upload a dataset first</option>
+        </select>
+
+    </div>
+
+    <div class="form-group">
+
+        <label>Independent Variables</label>
+
+        <div id="featureColumns">
+            Upload a dataset to display columns.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MODEL SELECTION -->
+
+<section class="card">
+
+    <h2>⚙️ Step 4: Select Machine Learning Algorithm</h2>
+
+    <div class="form-group">
+
+        <label for="modelType">Prediction Type</label>
+
+        <select id="modelType">
+            <option value="regression">Regression</option>
+            <option value="classification">Classification</option>
+        </select>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="algorithm">Algorithm</label>
+
+        <select id="algorithm">
+
+            <option value="linear_regression">Linear Regression</option>
+
+            <option value="random_forest_regressor">Random Forest Regressor</option>
+
+            <option value="random_forest_classifier">Random Forest Classifier</option>
+
+        </select>
+
+    </div>
+
+    <button type="button" onclick="trainModel()">
+        🚀 Train Model
+    </button>
+
+    <div id="trainingStatus" class="status"></div>
+
+</section>
+
+
+<!-- MODEL PERFORMANCE -->
+
+<section class="card">
+
+    <h2>📈 Step 5: Model Performance</h2>
+
+    <div id="modelPerformance">
+        <p>Model performance will appear here.</p>
+    </div>
+
+</section>
+
+
+<!-- PREDICTION -->
+
+<section class="card">
+
+    <h2>🔮 Step 6: Predict New Values</h2>
+
+    <div id="predictionInputs">
+        <p>Prediction fields will appear after model training.</p>
+    </div>
+
+    <button type="button" onclick="predictValue()">
+        Predict Result
+    </button>
+
+    <div id="predictionResult" class="result-box"></div>
+
+</section>
+
+
+<div class="back-button">
+    <a href="index.html">← Back to Home</a>
+</div>
+
+
+</main>
+
+<footer> <p>AI Prediction System | Machine Learning</p> </footer>
+
+<script src="js/ml.js"></script>
+
+</body> </html>

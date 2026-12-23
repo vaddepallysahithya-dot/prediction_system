@@ -1,0 +1,151 @@
+from flask import Flask, request, jsonify, send_from_directory
+from flask_cors import CORS
+import pandas as pd
+import os
+import uuid
+
+from ml.training import train_model, predict_value
+
+app = Flask(__name__)
+CORS(app)
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+FRONTEND_FOLDER = os.path.abspath(
+    os.path.join(BASE_DIR, "../frontend")
+)
+
+UPLOAD_FOLDER = os.path.abspath(
+    os.path.join(BASE_DIR, "../uploads")
+)
+
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
+app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024
+
+datasets = {}
+
+
+@app.route("/")
+def home():
+    return send_from_directory(FRONTEND_FOLDER, "index.html")
+
+
+@app.route("/<path:filename>")
+def frontend_files(filename):
+    return send_from_directory(FRONTEND_FOLDER, filename)
+
+
+@app.route("/upload-dataset", methods=["POST"])
+def upload_dataset():
+    try:
+        if "dataset" not in request.files:
+            return jsonify({"error": "No dataset uploaded"}), 400
+
+        file = request.files["dataset"]
+
+        if file.filename == "":
+            return jsonify({"error": "Please select a file"}), 400
+
+        if not file.filename.lower().endswith(".csv"):
+            return jsonify({"error": "Only CSV files are allowed"}), 400
+
+        dataset_id = str(uuid.uuid4())
+        filepath = os.path.join(UPLOAD_FOLDER, dataset_id + ".csv")
+
+        file.save(filepath)
+
+        df = pd.read_csv(filepath)
+
+        if df.empty or len(df.columns) < 2:
+            os.remove(filepath)
+            return jsonify({"error": "Invalid or empty dataset"}), 400
+
+        if len(df) > 100000:
+            os.remove(filepath)
+            return jsonify({"error": "Dataset is too large"}), 400
+
+        datasets[dataset_id] = {"path": filepath}
+
+        preview = df.head(10).fillna("").to_dict(orient="records")
+
+        return jsonify({
+            "message": "Dataset uploaded successfully",
+            "dataset_id": dataset_id,
+            "rows": len(df),
+            "columns": df.columns.tolist(),
+            "preview": preview
+        })
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/train-model", methods=["POST"])
+def train_ml_model():
+    try:
+        data = request.get_json(silent=True) or {}
+
+        dataset_id = data.get("dataset_id")
+        target = data.get("target")
+        features = data.get("features")
+        algorithm = data.get("algorithm")
+        model_type = data.get("model_type")
+
+        if not dataset_id or dataset_id not in datasets:
+            return jsonify({"error": "Please upload a dataset first"}), 400
+
+        if not isinstance(features, list):
+            return jsonify({"error": "Invalid independent columns"}), 400
+
+        filepath = datasets[dataset_id]["path"]
+
+        result = train_model(
+            filepath,
+            target,
+            features,
+            algorithm,
+            model_type
+        )
+
+        return jsonify({
+            "message": "Model trained successfully",
+            "model_id": result["model_id"],
+            "metrics": result["metrics"],
+            "features": result["features"],
+            "target": result["target"],
+            "model_type": result["model_type"]
+        })
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 400
+
+
+@app.route("/predict-value", methods=["POST"])
+def predict_ml_value():
+    try:
+        data = request.get_json(silent=True) or {}
+
+        model_id = data.get("model_id")
+        values = data.get("values")
+
+        if not model_id:
+            return jsonify({"error": "Model ID is missing"}), 400
+
+        if not isinstance(values, dict):
+            return jsonify({"error": "Invalid prediction values"}), 400
+
+        result = predict_value(model_id, values)
+
+        return jsonify({
+            "message": "Prediction successful",
+            "prediction": result["prediction"],
+            "target": result["target"]
+        })
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 400
+
+
+if __name__ == "__main__":
+    app.run(debug=True, host="127.0.0.1", port=5000)

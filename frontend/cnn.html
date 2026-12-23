@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CNN Image Prediction</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+
+</head>
+
+<body>
+
+<header>
+
+    <h2>🤖 AI Prediction System</h2>
+
+    <nav>
+        <a href="index.html">Home</a>
+    </nav>
+
+</header>
+
+
+<main class="container">
+
+    <div class="page-heading">
+
+        <h1>CNN Image Prediction</h1>
+
+        <p>
+            Upload your image dataset, train a CNN model
+            and classify new images automatically.
+        </p>
+
+    </div>
+
+
+    <!-- STEP 1: DATASET UPLOAD -->
+
+    <section class="card">
+
+        <h2>📁 Step 1: Upload Image Dataset</h2>
+
+        <p>
+            Upload a ZIP file containing images belonging
+            to two or more different classes.
+        </p>
+
+        <input
+            type="file"
+            id="imageDataset"
+            accept=".zip"
+        >
+
+        <button onclick="uploadImageDataset()">
+            Upload Dataset
+        </button>
+
+        <div id="datasetStatus" class="status"></div>
+
+    </section>
+
+
+    <!-- STEP 2: DATASET INFORMATION -->
+
+    <section class="card">
+
+        <h2>📊 Step 2: Dataset Information</h2>
+
+        <div id="datasetInformation">
+
+            <p class="placeholder">
+                Dataset information will appear here.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- STEP 3: CNN TRAINING -->
+
+    <section class="card">
+
+        <h2>⚙️ Step 3: Train CNN Model</h2>
+
+        <p>
+            Train a Convolutional Neural Network
+            using your uploaded image dataset.
+        </p>
+
+        <button onclick="trainCNNModel()">
+            🚀 Train CNN Model
+        </button>
+
+        <div id="trainingStatus" class="status"></div>
+
+    </section>
+
+
+    <!-- STEP 4: MODEL PERFORMANCE -->
+
+    <section class="card">
+
+        <h2>📈 Step 4: Model Performance</h2>
+
+        <div id="cnnPerformance">
+
+            <p class="placeholder">
+                CNN model performance will appear here.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- STEP 5: IMAGE PREDICTION -->
+
+    <section class="card">
+
+        <h2>🖼️ Step 5: Upload Image for Prediction</h2>
+
+        <p>
+            Select a new image to identify its class.
+        </p>
+
+        <input
+            type="file"
+            id="predictionImage"
+            accept="image/*"
+            onchange="previewImage()"
+        >
+
+        <div id="imagePreview"></div>
+
+        <br>
+
+        <button onclick="predictImage()">
+            🔮 Predict Image
+        </button>
+
+        <div id="predictionStatus" class="status"></div>
+
+        <div id="predictionResult" class="result-box"></div>
+
+    </section>
+
+
+    <!-- BACK BUTTON -->
+
+    <div class="back-button">
+
+        <a href="index.html">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    <p>
+        AI Prediction System | CNN Image Classification
+    </p>
+
+</footer>
+
+
+<script src="js/cnn.js"></script>
+
+
+</body>
+
+</html>
